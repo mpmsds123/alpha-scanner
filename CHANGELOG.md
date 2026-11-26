@@ -2,6 +2,22 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2026-11-26 · weekly + operations
+
+**Summary:** 7,096 simulations from 2026-11-19 to 2026-11-21, the first live v11 days. The platform checks found 106 submittable alphas: 105 pure Power Pool and 1 regular.
+
+**Risks / known issues**
+- The 2026-11-22 run stopped in its first round on a bug that saved the theme file with a wrong path type. No simulations were lost. The 2026-11-24 rewrite had already removed that code.
+- Results since 2026-11-19 are not linked to the round that chose them. This does not affect what gets picked, and is to be fixed.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- One SQLite store for all history, each row stamped with the code commit that produced it.
+- The daily budget comes from the platform's own daily-limit header, minus 1,000 reserved for a second research tool.
+- The login session is reused between runs; a daily 9:00 Pacific scheduled run.
+- Automatic submission: 1 regular alpha plus the pure Power Pool quota per day. Power Pool descriptions follow the platform's Idea / Rationale template.
+
+**Readme:** numbers refitted on 120,279 simulation records through 2026-11-21.
+
 ## 2026-11-19 · design v11
 
 **Logic changes**
