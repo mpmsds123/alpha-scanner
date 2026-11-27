@@ -15,6 +15,7 @@ Weekly log, newest first. Each entry has six parts: **Summary** (simulations, pa
 - The daily budget comes from the platform's own daily-limit header, minus 1,000 reserved for a second research tool.
 - The login session is reused between runs; a daily 9:00 Pacific scheduled run.
 - Automatic submission: 1 regular alpha plus the pure Power Pool quota per day. Power Pool descriptions follow the platform's Idea / Rationale template.
+- One platform login shared with the second research tool, so one face check unlocks both; a login that expires mid-run now waits for the face check instead of ending the day (2026-11-26 evening).
 
 **Readme:** numbers refitted on 120,279 simulation records through 2026-11-21.
 
