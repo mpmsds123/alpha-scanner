@@ -2,6 +2,28 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2026-11-26 · weekly
+
+**Summary:** 2026-11-20 to 2026-11-26: 8,939 simulations (67 with errors). 2,234 hits, 607 on the regular line; 693 sent to the platform checks, 105 Power Pool and 1 regular passes; 0 submitted.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- The runner keeps 8 batches in flight; the Power Pool theme is read from the platform, only an exact theme match counts, and earlier pure Power Pool verdicts were re-decided under the new rule.
+- One data store for every record, each row stamped with the code commit; the one-time import was removed after its sources were verified.
+- The daily limit is read from the platform; the login is reused; a scheduled entry point and a daily 9:00 Pacific job.
+- Automatic daily submission (1 regular plus the pure Power Pool quota), then paused and resumed behind a quality gate.
+- One login shared with the second research tool; a login that expires mid-run waits for the face check.
+- A weekly command that produces these public numbers (counts and rates only).
+
+**Risks / known issues**
+- 2026-11-26 09:00: the scheduled run stopped at a face check before scanning; after the login it ran 28 rounds (2,240 simulations, 441 hits) until the login expired at 12:55 and a second face check stopped the day. Results are saved and the run resumes after the check.
+- The quality gate turned away the one regular candidate (fitness below the gate), so nothing was submitted this week.
+- Results since 2026-11-19 are still not linked to the round that chose them.
+
+**Next week**
+- See whether the shared login removes the mid-day face-check stops.
+- First automatic submissions through the quality gate.
+- Link each result to the round that chose it.
+
 ## 2026-11-26 · weekly + operations
 
 **Summary:** 7,096 simulations from 2026-11-19 to 2026-11-21, the first live v11 days. The platform checks found 106 submittable alphas: 105 pure Power Pool and 1 regular.
