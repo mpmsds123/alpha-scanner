@@ -2,6 +2,29 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2026-11-27 · weekly
+
+**Summary:** 2026-11-21 to 2026-11-27: 8,566 simulations (40 with errors). 1,629 hits, 125 on the regular line; 0 sent to the platform checks, 0 Power Pool and 0 regular passes; 0 submitted in the store. The 2026-11-27 run log records 1 automatic pure Power Pool submission (Sharpe 3.26) that the store has not picked up yet.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- The scanner waits up to 90 s for the shared login before opening its own face-check page.
+- Higher-order variants for single-dataset alphas, and a self-correlation below 0.4 submission gate.
+- Submission gates: the partition Sharpe must rise, and the day's submission is held when the platform's daily rank score is set but below 0.5.
+- A notification when the face check was not done in time and the run stopped mid-day.
+
+**Risks / known issues**
+- 2026-11-26 09:00: the run stopped at a face check before scanning; after the login it ran 28 rounds (2,240 simulations) until the login expired at 12:55 and a second face check stopped the day.
+- 2026-11-27 09:00: a face check again; the run reused the shared login and started scanning at 11:37. The login expired at 15:11 and resumed at 15:26 after a second face check. At report time the run is still open, 38 rounds (3,040 simulations), last round 16:09.
+- The weekly counts read submissions from a table last refreshed 2026-11-12, so this week's submission is missing from the Summary.
+- No platform-check verdicts were recorded this week; the last were on 2026-11-20 (693 checked, 106 passes).
+- Results since 2026-11-19 are still not linked to the round that chose them.
+
+**Next week**
+- Refresh the submitted-alpha table each run so the weekly counts include automatic submissions.
+- Find why no platform-check verdicts were recorded since 2026-11-20.
+- Reduce face-check stops: two per day this week.
+- Link each result to the round that chose it.
+
 ## 2026-11-26 · weekly
 
 **Summary:** 2026-11-20 to 2026-11-26: 8,939 simulations (67 with errors). 2,234 hits, 607 on the regular line; 693 sent to the platform checks, 105 Power Pool and 1 regular passes; 0 submitted.
