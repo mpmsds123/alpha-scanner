@@ -118,4 +118,4 @@ tests/
   test_v11.py          one test block per condition, plus a whole day (18 tests)
 ```
 
-Run the tests with `python -m pytest`.
+Run the tests with `python -m pytest`. GitHub Actions runs them on Python 3.10 and 3.12 on every push.
