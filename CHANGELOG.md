@@ -4,11 +4,12 @@ Weekly log, newest first. Each entry has six parts: **Summary** (simulations, pa
 
 ## 2026-12-04 · weekly
 
-**Summary:** 2026-11-28 to 2026-12-04: 22,428 simulations (182 with errors). 2,307 hits, 506 on the regular line; 230 sent to the platform checks, 0 Power Pool and 0 regular passes; 0 submitted in the store. The 2026-12-01 run log records 1 automatic pure Power Pool submission (Sharpe 1.07) that the store has not picked up.
+**Summary:** 2026-11-28 to 2026-12-04: 22,428 simulations (182 with errors). 2,307 hits, 506 on the regular line; 230 sent to the platform checks, 0 Power Pool and 0 regular passes; 3 submitted on the account (78 in all).
 
 **Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
 - Merged 2026-11-29: higher-order variants for single-dataset alphas, submission gates, request pacing, and one scanner process at a time.
 - Merged 2026-11-29: the scanner waits up to 90 s for the shared login before opening its own face-check page.
+- Merged 2026-11-29: the weekly counts read submissions from the account's automatic record too, so automatic submissions are no longer missed.
 
 **Risks / known issues**
 - Scheduled runs scanned on 4 of 7 days (11-29: 33 rounds, 12-01: 63, 12-02: 63, 12-04: 60 and still running).
@@ -17,12 +18,10 @@ Weekly log, newest first. Each entry has six parts: **Summary** (simulations, pa
 - Face checks mid-run on 11-29, 12-01 and 12-04 (twice); 11-29 and 12-01 also ended the post-scan audit early.
 - Rate limits: several 30-minute waits (HTTP 429) on 11-29; the hourly request pacing held at its 1,700 mark on 12-04.
 - 230 alphas were sent to the platform checks and none passed. The 12-02 audit listed 8 candidates (1 regular, 7 pure Power Pool), yet no submission followed on 12-02 or 12-04; on 12-01 the quality gate turned two candidates away.
-- Submissions are still read from a table that misses automatic submissions.
 
 **Next week**
 - Retry the login on a dropped connection instead of ending the day.
 - Reduce face-check stops: at least one per scanning day this week.
-- Refresh the submitted-alpha table each run so the weekly counts include automatic submissions.
 - Find why this week's 230 platform checks returned no passes.
 
 ## 2026-11-27 · weekly

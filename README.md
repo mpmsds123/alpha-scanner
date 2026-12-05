@@ -20,7 +20,7 @@ Updated 2026-12-04 from the run store. This week: 2026-11-28 to 2026-12-04 (Paci
 | Sent to the platform checks | 230 | 610 | 1,624 |
 | Passed: Power Pool | 0 | 1 | 7 |
 | Passed: regular | 0 | 0 | 1 |
-| Submitted on the account | 0 | 0 | 74 |
+| Submitted on the account | 3 | 1 | 78 |
 | Passes per 1,000 simulations | 0.00 | 0.10 | 0.05 |
 <!-- performance:end -->
 
