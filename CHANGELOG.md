@@ -2,6 +2,26 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2026-12-11 · weekly
+
+**Summary:** 2026-12-05 to 2026-12-11: 24,744 simulations (225 with errors). 1,459 hits, 316 on the regular line; 786 sent to the platform checks, 1 Power Pool and 1 regular passes; 0 submitted.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- Merged 2026-12-10: after 3 failed retries on a dropped connection the scanner opens a new connection, and stops waiting after 30 minutes instead of retrying the same dead connection all day.
+- Weekly README refreshed 2026-12-06.
+
+**Risks / known issues**
+- Scheduled runs started at 09:00 on all 7 days (rounds: 12-05 31, 12-06 61, 12-07 46, 12-08 62, 12-09 59, 12-10 25, 12-11 27 and still running).
+- 12-05, 12-07 and 12-10 ended stuck retrying a dropped connection (12-10 for 6.5 hours); fixed 12-10.
+- 12-06, 12-08 and 12-09 ended at a face check during a re-login that was never done; 17 face checks in all this week.
+- 12-09: the post-scan audit listed 8 candidates but could not read the submitted list (no platform response); no submission followed on any day.
+- The hourly request pacing held at its 1,700 mark most hours.
+
+**Next week**
+- Confirm the new-connection fix ends the all-day retry stalls.
+- Keep the run going past a mid-run face check instead of ending the day.
+- Find why 8 audit candidates and 2 passes led to no submission.
+
 ## 2026-12-04 · weekly
 
 **Summary:** 2026-11-28 to 2026-12-04: 22,428 simulations (182 with errors). 2,307 hits, 506 on the regular line; 230 sent to the platform checks, 0 Power Pool and 0 regular passes; 3 submitted on the account (78 in all).
