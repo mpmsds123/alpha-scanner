@@ -9,19 +9,19 @@
 Refreshed every Friday from the private run store (counts and rates only). A pass is an alpha whose platform checks all pass; Power Pool and regular are the two submission routes.
 
 <!-- performance:start -->
-Updated 2026-12-11 from the run store. This week: 2026-12-05 to 2026-12-11 (Pacific). All time: since 2026-04-08.
+Updated 2026-12-25 from the run store. This week: 2026-12-19 to 2026-12-25 (Pacific). All time: since 2026-04-08.
 
 | Stage | This week | Prior week | All time |
 |---|---:|---:|---:|
-| Simulations completed | 24,744 | 22,505 | 171,971 |
-| Simulations with errors | 225 | 182 | 3,276 |
-| Hits (Sharpe ≥ 1 either sign, turnover 1–70%) | 1,459 | 2,309 | 38,010 |
-| On the regular line (Sharpe ≥ 1.58, fitness ≥ 1, either sign) | 316 | 506 | 7,199 |
-| Sent to the platform checks | 786 | 449 | 2,627 |
-| Passed: Power Pool | 1 | 0 | 7 |
-| Passed: regular | 1 | 0 | 1 |
-| Submitted on the account | 0 | 3 | 78 |
-| Passes per 1,000 simulations | 0.08 | 0.00 | 0.05 |
+| Simulations completed | 13,420 | 16,757 | 204,142 |
+| Simulations with errors | 132 | 70 | 3,513 |
+| Hits (Sharpe ≥ 1 either sign, turnover 1–70%) | 671 | 1,143 | 39,916 |
+| On the regular line (Sharpe ≥ 1.58, fitness ≥ 1, either sign) | 124 | 172 | 7,500 |
+| Sent to the platform checks | 136 | 526 | 3,402 |
+| Passed: Power Pool | 5 | 1 | 7 |
+| Passed: regular | 0 | 0 | 0 |
+| Submitted on the account | 0 | 1 | 79 |
+| Passes per 1,000 simulations | 0.37 | 0.06 | 0.03 |
 <!-- performance:end -->
 
 ## 1. Problem

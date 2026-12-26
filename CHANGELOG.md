@@ -2,6 +2,23 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2026-12-25 · weekly
+
+**Summary:** 2026-12-19 to 2026-12-25: 13,420 simulations (132 with errors). 671 hits, 124 on the regular line; 136 sent to the platform checks, 5 Power Pool and 0 regular passes; 0 submitted.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- 2026-12-25: a connection dropped during login is retried on a new connection instead of ending the scheduled run.
+- Weekly README refreshed 2026-12-20.
+
+**Risks / known issues**
+- The 09:00 scheduled run ended at login on all 7 days: the connection dropped while it waited for the face check. Fixed 2026-12-25, not yet seen in a scheduled run.
+- Scans on 12-20 to 12-24 ran outside the schedule, from about 11:00; nothing was simulated on 12-19 or 12-25.
+- 7 pure Power Pool candidates were waiting at week end; two of them had already been turned away because they would lower their region's portfolio Sharpe.
+
+**Next week**
+- Confirm that the 09:00 run gets past the face check.
+- Find why the 5 new passes led to no submission.
+
 ## 2026-12-11 · weekly
 
 **Summary:** 2026-12-05 to 2026-12-11: 24,744 simulations (225 with errors). 1,459 hits, 316 on the regular line; 786 sent to the platform checks, 1 Power Pool and 1 regular passes; 0 submitted.
