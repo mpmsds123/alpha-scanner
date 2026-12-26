@@ -4,20 +4,21 @@ Weekly log, newest first. Each entry has six parts: **Summary** (simulations, pa
 
 ## 2026-12-25 · weekly
 
-**Summary:** 2026-12-19 to 2026-12-25: 13,420 simulations (132 with errors). 671 hits, 124 on the regular line; 136 sent to the platform checks, 5 Power Pool and 0 regular passes; 0 submitted.
+**Summary:** 2026-12-19 to 2026-12-25: 13,420 simulations (132 with errors). 671 hits, 124 on the regular line; 136 sent to the platform checks, 5 Power Pool and 0 regular passes; 1 submitted (2026-12-25, after the week's scans).
 
 **Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- 2026-12-25: a Power Pool theme whose name has no region now covers every region. The scanner had taken it for no theme and skipped the week's 5 passes.
 - 2026-12-25: a connection dropped during login is retried on a new connection instead of ending the scheduled run.
 - Weekly README refreshed 2026-12-20.
 
 **Risks / known issues**
 - The 09:00 scheduled run ended at login on all 7 days: the connection dropped while it waited for the face check. Fixed 2026-12-25, not yet seen in a scheduled run.
 - Scans on 12-20 to 12-24 ran outside the schedule, from about 11:00; nothing was simulated on 12-19 or 12-25.
-- 7 pure Power Pool candidates were waiting at week end; two of them had already been turned away because they would lower their region's portfolio Sharpe.
+- Of 7 pure Power Pool candidates re-checked on 12-25, 5 still passed and 2 no longer match the current theme. 1 was submitted (the daily limit); 4 are waiting.
 
 **Next week**
 - Confirm that the 09:00 run gets past the face check.
-- Find why the 5 new passes led to no submission.
+- Submit the 4 waiting candidates, at most one a day, if they pass the quality gate.
 
 ## 2026-12-11 · weekly
 
