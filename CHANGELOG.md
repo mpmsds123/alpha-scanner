@@ -2,6 +2,26 @@
 
 Weekly log, newest first. Each entry has six parts: **Summary** (simulations, passes, submissions), **Performance** (passes per 1,000 simulations against the prior week and a 1‰ baseline, by region and category), **Assumption checks** (README section 4 items tested by the week's data), **Logic changes** (design or code), **Risks / known issues**, **Next week**. Entries before 2026-11-07 use the earlier Ran / Found / Changed / Open format. The design document is [README.md](README.md).
 
+## 2027-01-01 · weekly
+
+**Summary:** 2026-12-26 to 2027-01-01: 9,241 simulations (88 with errors). 1,924 hits, 26 on the regular line; 642 sent to the platform checks, 20 Power Pool and 0 regular passes; 4 submitted, all automatic and all Power Pool. Counted while the 01-01 run was still scanning.
+
+**Logic changes** (private adapter and operations; the decision layer in this repository is unchanged)
+- No scanner commits after the weekly report of 2026-12-25. The theme fix and the login retry of that day ran in scheduled runs for the first time this week.
+
+**Risks / known issues**
+- Scans ran on 3 of 7 days (rounds: 12-28 28, 12-30 49, 01-01 39 and still running).
+- 12-26 and 12-27: the 09:00 run waited at a face check that was never done; nothing was scanned.
+- 12-29 and 12-31: no 09:00 run started, because the run of the day before was still open. It had met a face check in its post-scan checks and ended at 09:55 and 12:15.
+- 12-28: 1,705 of the week's hits; most rounds that day were sign flips of known signals, so the hit count overstates new signals.
+- The store keeps one check result per alpha, and a re-check moves it to the new date. Last week's 5 Power Pool passes now show as 1, and some of this week's 20 may be re-checks.
+- Connections still drop often, but the login retry kept the 01-01 run going until the shared login was ready.
+
+**Next week**
+- End a run that is waiting at a face check before the next 09:00 start.
+- Submit the waiting candidates (23 at the 01-01 check), at most one Power Pool alpha a day, if they pass the quality gate.
+- Count re-checks apart from new passes in the weekly table.
+
 ## 2026-12-25 · weekly
 
 **Summary:** 2026-12-19 to 2026-12-25: 13,420 simulations (132 with errors). 671 hits, 124 on the regular line; 136 sent to the platform checks, 5 Power Pool and 0 regular passes; 1 submitted (2026-12-25, after the week's scans).
